@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>FrameForge Studio – Free Visual Poster, Fact Card &amp; Thumbnail Maker</title>
+  <meta name="title" content="FrameForge Studio – Free Visual Poster, Fact Card &amp; Thumbnail Maker">
+  <meta name="description" content="Create clean 4:5 social cards, fact posters, and 16:9 banners or thumbnails directly in your browser and download high-resolution PNG images with zero server upload.">
+  <meta name="keywords" content="free poster maker online, fact card generator, social media graphic maker, thumbnail canvas tool, browser graphic studio, frameforge studio">
+  <meta name="author" content="FrameForge Studio">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#312e81">
+  <link rel="canonical" href="https://hitubaba.github.io/FrameForge/">
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hitubaba.github.io/FrameForge/">
+  <meta property="og:title" content="FrameForge Studio – Free Visual Poster &amp; Card Maker">
+  <meta property="og:description" content="Design crisp social cards and banners in your browser and export PNGs instantly.">
+  <meta property="og:site_name" content="FrameForge Studio">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://hitubaba.github.io/FrameForge/">
+  <meta name="twitter:title" content="FrameForge Studio – Free Visual Poster &amp; Card Maker">
+  <meta name="twitter:description" content="Create 4:5 and 16:9 visual cards in your browser and download PNG.">
+
+  <!-- Structured Data: WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FrameForge Studio",
+    "url": "https://hitubaba.github.io/FrameForge/",
+    "description": "Free client-side visual card, fact poster, and banner canvas maker exporting high-resolution PNG images.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-IN",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does FrameForge Studio upload my text or designs to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything renders locally in your browser on an HTML5 canvas and exports directly as a PNG file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which aspect ratios are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can switch between 4:5 portrait (ideal for feed posts and infographics) and 16:9 landscape (ideal for wide banners and thumbnails)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add my own brand tag or footer note?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can customize the top badge, main headline, body points, accent color palette, and bottom credit/brand label."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f5f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef0f8;
+      --text: #111827;
+      --muted: #4b5563;
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --accent: #059669;
+      --border: #d1d5db;
+      --shadow: 0 8px 24px rgba(49, 46, 129, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1021;
+      --surface: #141a33;
+      --surface-alt: #1d2547;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #10b981;
+      --border: #28325c;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), #1e1b4b);
+      color: #fff;
+      padding: 18px 0 34px;
+      margin-bottom: -18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 760px;
+      font-size: 0.96rem;
+    }
+
+    .ad-slot {
+      margin: 22px 0;
+      padding: 14px;
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .studio-layout { grid-template-columns: 1fr; }
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .palette-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-download {
+      width: 100%;
+      margin-top: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-download:hover { filter: brightness(0.95); }
+
+    .canvas-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas#posterCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 700; margin-bottom: 4px; }
+    .faq-a { color: var(--muted); font-size: 0.92rem; }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .tool-link-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-link-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .tool-link-title { font-weight: 700; font-size: 0.98rem; color: var(--primary); margin-bottom: 4px; }
+    .tool-link-desc { font-size: 0.82rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 26px 14px 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <span>FrameForge Studio</span>
+          <span class="badge">Live Canvas PNG</span>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </div>
+      <div class="hero">
+        <h1>Visual Poster, Fact Card &amp; Banner Studio</h1>
+        <p>Type your headline and key points to generate crisp social cards and banners in your browser, then download high-resolution PNG images instantly.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Advertisement Space (AdSense Ready)</div>
+
+    <section class="card" aria-label="Visual card generator">
+      <div class="studio-layout">
+        <div>
+          <div class="row-2">
+            <div class="field-group">
+              <label for="aspectSelect">Canvas Ratio</label>
+              <select id="aspectSelect">
+                <option value="4:5">4:5 Portrait (1080 × 1350)</option>
+                <option value="16:9">16:9 Landscape (1280 × 720)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="badgeInput">Top Tag / Badge</label>
+              <input id="badgeInput" type="text" value="QUICK INSIGHT" maxlength="32" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="headlineInput">Main Headline</label>
+            <input id="headlineInput" type="text" value="3 Smart Habits That Save Hours Every Week" maxlength="95" />
+          </div>
+
+          <div class="field-group">
+            <label for="pointsInput">Key Points (One point per line)</label>
+            <textarea id="pointsInput">Batch repetitive tasks into one dedicated block
+Automate routine formatting and checklists
+Review priorities every evening for tomorrow</textarea>
+          </div>
+
+          <div class="row-2">
+            <div class="field-group">
+              <label for="footerInput">Bottom Brand / Source Credit</label>
+              <input id="footerInput" type="text" value="FrameForge Studio" maxlength="45" />
+            </div>
+            <div class="field-group">
+              <label>Color Theme</label>
+              <div class="palette-row">
+                <button class="swatch-btn active" type="button" data-theme-id="indigo">Indigo Night</button>
+                <button class="swatch-btn" type="button" data-theme-id="emerald">Emerald Slate</button>
+                <button class="swatch-btn" type="button" data-theme-id="amber">Warm Sunset</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="downloadPngBtn" class="btn-download" type="button">Download High-Res PNG</button>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot">Advertisement Space (In-Content Banner)</div>
+
+    <section class="card">
+      <h2>Common Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">Does FrameForge Studio upload my text or designs to any server?</div>
+        <div class="faq-a">No. Everything renders locally in your browser on an HTML5 canvas and exports directly as a PNG file.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which aspect ratios are supported?</div>
+        <div class="faq-a">You can switch between 4:5 portrait (ideal for feed posts and infographics) and 16:9 landscape (ideal for wide banners and thumbnails).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I add my own brand tag or footer note?</div>
+        <div class="faq-a">Yes. You can customize the top badge, main headline, body points, accent color palette, and bottom credit/brand label.</div>
+      </div>
+    </section>
+
+    <!-- More Useful Tools Section (Up to 10 Links) -->
+    <section class="card" id="other-tools-section" aria-label="More useful tools">
+      <div style="margin-bottom: 12px;">
+        <h2 style="margin-bottom: 4px;">More Useful Tools</h2>
+        <p style="color: var(--muted); font-size: 0.9rem;">Explore other free browser-based utilities and calculators.</p>
+      </div>
+      <div class="tools-grid" id="moreToolsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>FrameForge Studio – Free Browser-Based Graphic &amp; Card Utility</div>
+    </div>
+  </footer>
+
+  <script>
+    const MAX_OTHER_TOOLS = 10;
+
+    // Yahan apne 10 tools ke links add karein (jin slots ka url khali "" rahega, wo automatically hide honge)
+    const OTHER_TOOLS = [
+      {
+        title: "FinCalc India",
+        desc: "EMI, SIP, FD, GST & Discount calculator",
+        url: "https://hitubaba.github.io/FinCalc/"
+      },
+      {
+        title: "BhumiScale India",
+        desc: "Bigha, Biswa, Killa, Acre & Sq Ft converter",
+        url: "https://hitubaba.github.io/BhumiScale/"
+      },
+      {
+        title: "FormSnap India",
+        desc: "Form photo & signature KB compressor",
+        url: "https://hitubaba.github.io/FormSnap/"
+      },
+      {
+        title: "Tool Slot 4",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 5",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 6",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 7",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 8",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 9",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 10",
+        desc: "Add your next tool description here",
+        url: ""
+      }
+    ];
+
+    const PALETTES = {
+      indigo: {
+        bgTop: "#1e1b4b",
+        bgBottom: "#0f172a",
+        pillBg: "#4338ca",
+        pillText: "#eef2ff",
+        accent: "#818cf8",
+        cardBg: "rgba(255, 255, 255, 0.06)",
+        textMain: "#ffffff",
+        textSub: "#cbd5e1"
+      },
+      emerald: {
+        bgTop: "#064e3b",
+        bgBottom: "#0f172a",
+        pillBg: "#059669",
+        pillText: "#ecfdf5",
+        accent: "#34d399",
+        cardBg: "rgba(255, 255, 255, 0.06)",
+        textMain: "#ffffff",
+        textSub: "#d1fae5"
+      },
+      amber: {
+        bgTop: "#451a03",
+        bgBottom: "#18181b",
+        pillBg: "#d97706",
+        pillText: "#fffbeb",
+        accent: "#fbbf24",
+        cardBg: "rgba(255, 255, 255, 0.06)",
+        textMain: "#ffffff",
+        textSub: "#fde68a"
+      }
+    };
+
+    const aspectSelect = document.getElementById("aspectSelect");
+    const badgeInput = document.getElementById("badgeInput");
+    const headlineInput = document.getElementById("headlineInput");
+    const pointsInput = document.getElementById("pointsInput");
+    const footerInput = document.getElementById("footerInput");
+    const downloadPngBtn = document.getElementById("downloadPngBtn");
+    const canvas = document.getElementById("posterCanvas");
+    const ctx = canvas.getContext("2d");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let activePaletteKey = "indigo";
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(/\s+/).filter(Boolean);
+      let line = "";
+      let currentY = y;
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (context.measureText(testLine).width > maxWidth && line) {
+          context.fillText(line, x, currentY);
+          line = words[i];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        context.fillText(line, x, currentY);
+        currentY += lineHeight;
+      }
+      return currentY;
+    }
+
+    function drawPoster() {
+      const isPortrait = aspectSelect.value === "4:5";
+      const W = isPortrait ? 1080 : 1280;
+      const H = isPortrait ? 1350 : 720;
+      canvas.width = W;
+      canvas.height = H;
+
+      const pal = PALETTES[activePaletteKey] || PALETTES.indigo;
+      const pad = isPortrait ? 72 : 64;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, pal.bgTop);
+      grad.addColorStop(1, pal.bgBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Decorative accent bar on left
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(pad, pad, 8, H - pad * 2);
+
+      let cursorY = pad + 12;
+
+      // Badge
+      const badgeText = (badgeInput.value || "HIGHLIGHT").trim().toUpperCase();
+      ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+      const badgeWidth = Math.max(120, ctx.measureText(badgeText).width + 36);
+      ctx.fillStyle = pal.pillBg;
+      ctx.beginPath();
+      ctx.roundRect(pad + 26, cursorY - 22, badgeWidth, 40, 20);
+      ctx.fill();
+
+      ctx.fillStyle = pal.pillText;
+      ctx.fillText(badgeText, pad + 44, cursorY + 5);
+      cursorY += isPortrait ? 78 : 64;
+
+      // Headline
+      const titleSize = isPortrait ? 54 : 44;
+      ctx.font = `800 ${titleSize}px system-ui, -apple-system, sans-serif`;
+      ctx.fillStyle = pal.textMain;
+      cursorY = wrapText(
+        ctx,
+        headlineInput.value.trim() || "Your Headline Goes Here",
+        pad + 26,
+        cursorY,
+        W - pad * 2 - 36,
+        titleSize * 1.18
+      );
+
+      cursorY += isPortrait ? 26 : 16;
+
+      // Key points
+      const lines = pointsInput.value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 5);
+
+      const bodySize = isPortrait ? 30 : 25;
+      ctx.font = `600 ${bodySize}px system-ui, -apple-system, sans-serif`;
+
+      for (const line of lines) {
+        if (cursorY > H - pad - 80) break;
+        ctx.fillStyle = pal.accent;
+        ctx.fillText("•", pad + 26, cursorY);
+        ctx.fillStyle = pal.textSub;
+        cursorY = wrapText(
+          ctx,
+          line,
+          pad + 58,
+          cursorY,
+          W - pad * 2 - 68,
+          bodySize * 1.32
+        ) + 10;
+      }
+
+      // Footer credit
+      const footerText = (footerInput.value || "").trim();
+      if (footerText) {
+        ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(footerText, pad + 26, H - pad + 4);
+      }
+    }
+
+    downloadPngBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = `frameforge-${aspectSelect.value.replace(":", "x")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.querySelectorAll(".swatch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePaletteKey = btn.getAttribute("data-theme-id");
+        drawPoster();
+      });
+    });
+
+    [aspectSelect, badgeInput, headlineInput, pointsInput, footerInput].forEach(el => {
+      el.addEventListener("input", drawPoster);
+      el.addEventListener("change", drawPoster);
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggle.textContent = "Dark Mode";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "Light Mode";
+      }
+    });
+
+    function renderOtherTools() {
+      const container = document.getElementById("moreToolsGrid");
+      const section = document.getElementById("other-tools-section");
+      if (!container || !section) return;
+
+      const activeTools = OTHER_TOOLS
+        .filter(item => item && item.url && item.title)
+        .slice(0, MAX_OTHER_TOOLS);
+
+      if (activeTools.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      container.innerHTML = activeTools.map(tool => `
+        <a class="tool-link-card" href="${tool.url}" target="_blank" rel="noopener noreferrer">
+          <div class="tool-link-title">${tool.title} →</div>
+          <div class="tool-link-desc">${tool.desc}</div>
+        </a>
+      `).join("");
+    }
+
+    drawPoster();
+    renderOtherTools();
+  </script>
+</body>
+</html>
